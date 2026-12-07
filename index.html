@@ -52,7 +52,7 @@
     </script>
 
     <link rel="icon" type="image/jpeg" href="profile_pic.jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -275,6 +275,107 @@
         .typed-wrapper { display: inline-block; min-width: 11ch; text-align: left; }
         .typed-cursor { color: var(--primary); animation: blink 1s step-end infinite; font-weight: 400; }
         .hero .tagline { white-space: nowrap; font-size: clamp(1.05rem, 4.2vw, 1.5rem); }
+
+        /* ------------------------- THE ROUTE ------------------------- */
+        :root {
+            --sf: #2F5BEA; --blr: #F5A700; --ber: #EF5138; --hyd: #11805B;
+            --ink: #171A2B; --cream: #FBF6EC;
+            --primary: #2F5BEA; --text-main: #171A2B; --text-secondary: #4A4D5E; --text-tertiary: #75778A;
+            --bg-page: #FBF6EC; --bg-section: #F3EBDA; --bg-card: #FFFDF8; --border: #E6DCC6;
+            --nav-bg: rgba(251, 246, 236, 0.92);
+        }
+        body { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, .section-title, .footer-name, .prototype-title, .article-title, nav .logo, .route strong { font-family: 'Bricolage Grotesque', sans-serif; }
+        section { padding: 5.5rem 0; }
+
+        .hero { padding: 2.5rem 0 4rem; text-align: left; background: var(--cream); }
+        .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: center; }
+        .hero h1 { font-size: clamp(2.3rem, 4.7vw, 4.15rem); line-height: 1.05; background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+        .hero h1 em { font-style: normal; color: var(--sf); display: block; }
+        .hero .description { margin: 0 0 2rem; max-width: 34rem; }
+        .now { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; font-size: .9rem; margin-bottom: 1.5rem; padding: .4rem .9rem; border-radius: 100px; background: #DDF0E7; color: #0B5C41; }
+        .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--hyd); }
+        .cta-group { justify-content: flex-start; margin: 0; }
+        .btn { border-radius: 100px; padding: .85rem 1.7rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+        .btn-primary { background: var(--ink); }
+        .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+        .btn-ghost:hover { background: var(--ink); color: white; }
+        .portrait { justify-self: center; width: 100%; max-width: 360px; position: relative; isolation: isolate; }
+        .portrait::before { content: ''; position: absolute; inset: 0; background: var(--blr); border-radius: 180px 180px 24px 24px; transform: translate(18px, 18px); z-index: -1; }
+        .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 180px 180px 24px 24px; }
+
+        .sf { --c: var(--sf); } .blr { --c: var(--blr); } .ber { --c: var(--ber); } .hyd { --c: var(--hyd); }
+        .route { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.5rem; }
+        .route li { position: relative; padding: 2rem 1.25rem 0 0; border-top: 6px solid var(--c); display: flex; flex-direction: column; }
+        .route li::before { content: ''; position: absolute; top: -14px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--cream); border: 6px solid var(--c); }
+        .route .years { font-size: .8rem; font-weight: 700; color: var(--text-tertiary); }
+        .route strong { font-size: 1.5rem; line-height: 1.2; }
+        .route .co { color: var(--text-secondary); font-size: .95rem; }
+        .route .proof { margin-top: .6rem; font-weight: 700; font-size: .95rem; }
+
+        .section-header { text-align: left; max-width: 46rem; }
+        .section-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+        .kicker { display: block; font-weight: 700; font-size: .85rem; color: var(--text-tertiary); margin-bottom: .25rem; }
+
+        .journey { background: var(--bg-card); }
+        .timeline { margin: 0; }
+        .timeline-item { margin-bottom: 3rem; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline::before { display: none; }
+        .timeline-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: -3rem; width: 4px; background: var(--c); }
+        .timeline-item:last-child::before { bottom: 0; }
+        .timeline-dot { left: -6px; width: 16px; height: 16px; border: 4px solid var(--c); background: var(--bg-card); z-index: 1; }
+        .timeline-date { color: var(--text-secondary); }
+
+        .philosophy { padding-top: 5.5rem; }
+        .principles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+        .philosophy-card { grid-column: span 2; border: none; border-radius: 20px; background: var(--sf); color: white; }
+        .philosophy-card:nth-child(2) { background: var(--blr); color: var(--ink); }
+        .philosophy-card:nth-child(3) { background: var(--ber); color: var(--ink); }
+        .philosophy-card:nth-child(4) { grid-column: span 3; background: var(--hyd); }
+        .philosophy-card:nth-child(5) { grid-column: span 3; background: var(--ink); }
+
+        .prototype-card, .article-card, .video-card, .contact-item, .contact-form { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; }
+        .prototype-card:hover, .article-card:hover, .video-card:hover { border-color: var(--ink); }
+        .featured .prototype-card { border-top: 8px solid var(--sf); }
+        .featured .prototype-card:nth-child(2) { border-top-color: var(--blr); }
+        .featured .prototype-card:nth-child(3) { border-top-color: var(--ber); }
+        .writing-grid { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+        .article-title { font-size: 1.35rem; }
+        .more { margin-top: 2rem; }
+        .more summary { cursor: pointer; font-weight: 700; display: inline-block; padding: .7rem 1.4rem; border: 2px solid var(--ink); border-radius: 100px; list-style: none; }
+        .more summary::-webkit-details-marker { display: none; }
+        .more[open] summary { margin-bottom: 1.5rem; }
+
+        .payment { background: var(--blr); }
+        .payment .kicker, .payment .section-subtitle { color: var(--ink); }
+        .payment .section-subtitle + .section-subtitle { margin-top: .75rem; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+        .prototype-card.service { border: 2px solid var(--ink); }
+        .service .article-link-text { color: var(--ink); }
+
+        .contact { background: var(--ink); color: white; }
+        .contact .kicker { color: #C9CBD8; }
+        .contact-layout > div > p { color: #C9CBD8 !important; }
+        .contact-form { color: var(--ink); }
+        footer { background: var(--cream); }
+
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .portrait { max-width: 300px; }
+            .route { grid-template-columns: 1fr; margin-top: 4rem; }
+            .route li { border-top: none; border-left: 5px solid var(--c); padding: 0 0 1.75rem 1.5rem; }
+            .route li::before { top: 2px; left: -12px; width: 19px; height: 19px; border-width: 5px; }
+            .philosophy-card, .philosophy-card:nth-child(n) { grid-column: 1 / -1; }
+            .writing-grid, .prototype-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding-top: 2.5rem; }
+            .cta-group { padding: 0; }
+            nav ul.mobile-open { background: var(--cream); }
+            section { padding: 4rem 0; }
+        }
+
     </style>
 </head>
 <body>
@@ -292,9 +393,8 @@
             <button class="mobile-menu-btn" id="menuToggle">☰</button>
             
             <ul id="nav-menu">
-                <li><a href="#philosophy">Philosophy</a></li>
-
                 <li><a href="#journey">Journey</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
                 <li><a href="#prototypes">Lab</a></li>
                 <li><a href="#writing">Writing</a></li>
                 <li><a href="#podcast">Podcast</a></li>
@@ -305,55 +405,127 @@
     </nav>
 
     <section class="hero">
-        <div class="container hero-content">
-            <h1>Built products on three continents <span style="-webkit-text-fill-color: initial;">🌍</span></h1>
-            <p class="tagline">Product Leader across <span class="typed-wrapper"><span id="typed-domain"></span><span class="typed-cursor">|</span></span></p>
-            <p class="description">
-                From viral consumer apps to billion-dollar fintech platforms to marketplace infrastructure at scale, I've deliberately sought out different types of hard problems across three continents to build adaptability, not just expertise in one domain.
-            </p>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="now"><span class="pulse"></span>Now: Senior PM at Crunchyroll, Hyderabad</p>
+        <h1>New market.<br>New problem. <em>Still shipped.</em></h1>
+        <p class="description">Consumer, fintech, marketplace and AI, across San Francisco, Bangalore, Berlin and Hyderabad.</p>
+        <div class="cta-group">
+          <a href="#journey" class="btn btn-primary">See the journey</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+      <figure class="portrait"><img src="profile_pic.jpeg" alt="Shrikant Kadu seated in a cafe" width="400" height="400"></figure>
+    </div>
+    <ol class="route">
+      <li class="sf"><span class="years">2016 to 2021</span><strong>San Francisco</strong><span class="co">Inbenta, eBay / StubHub</span><span class="proof">Payments for 80k sellers</span></li>
+      <li class="blr"><span class="years">2021 to 2024</span><strong>Bangalore</strong><span class="co">Dailyhunt (Josh), Paytm</span><span class="proof">10M+ DAU and billion $ GMV</span></li>
+      <li class="ber"><span class="years">2024 to 2025</span><strong>Berlin</strong><span class="co">DoorDash (Wolt)</span><span class="proof">Grocery, drones, new verticals</span></li>
+      <li class="hyd"><span class="years">2025 to now</span><strong>Hyderabad</strong><span class="co">Crunchyroll</span><span class="proof">First APAC product hire</span></li>
+    </ol>
+  </div>
+</section>
 
-            <div class="companies">
-                <span class="label">Previously:</span>
-                <span class="company-tag">DoorDash (Wolt)</span>
-                <span class="company-tag">Paytm</span>
-                <span class="company-tag">eBay</span>
-                <span class="company-tag">Dailyhunt</span>
-                <span class="company-tag">Inbenta</span>
-            </div>
+<section id="journey" class="journey">
+        <div class="container">
+            <div class="section-header"><span class="kicker">The route</span><h2 class="section-title">My Journey</h2><p class="section-subtitle">Building range through diverse problems across geographies and stages.</p></div>
 
-            <div class="cta-group">
-                <a href="#journey" class="btn btn-primary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M15 5l7 7-7 7"/></svg>
-                    View Journey
-                </a>
+            <div class="timeline">
+                <div class="timeline-item hyd">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2025 - Present</span>
+                    <div class="timeline-content">
+                        <h3>Senior Product Manager</h3>
+                        <div class="timeline-company">Crunchyroll • Hyderabad, India</div>
+                        <p class="timeline-desc">First product hire for Crunchyroll in the Asia-Pacific region, driving international payments, checkout optimization, and subscriber growth across emerging markets.</p>
+                        <div class="tags">
+                            <span class="tag">Streaming</span>
+                            <span class="tag">Payments</span>
+                            <span class="tag">Growth</span>
+                        </div>
+                    </div>
+                </div>
 
+                <div class="timeline-item ber">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2024 - 2025</span>
+                    <div class="timeline-content">
+                        <h3>Product Lead</h3>
+                        <div class="timeline-company">DoorDash (Wolt) • Berlin, Germany</div>
+                        <p class="timeline-desc">Lead category expansion beyond food delivery. Grocery, drone delivery, and new verticals in global markets.</p>
+                        <div class="tags">
+                            <span class="tag">Global Markets</span>
+                            <span class="tag">New Verticals</span>
+                        </div>
+                    </div>
+                </div>
 
-                <a href="#prototypes" class="btn btn-lab">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4l3 9H7l3-9z"/><path d="M21.5 18a2.5 2.5 0 0 1-4.72 1.06 6.5 6.5 0 0 0-9.56 0A2.5 2.5 0 0 1 2.5 18"/></svg>
-                    Check My Lab
-                </a>
+                <div class="timeline-item blr">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2022 - 2024</span>
+                    <div class="timeline-content">
+                        <h3>Director of Product Management</h3>
+                        <div class="timeline-company">Paytm • Bangalore, India</div>
+                        <p class="timeline-desc">Owned credit card products driving billion $ in GMV. Built a team of 4 PMs and navigated complex banking regulations.</p>
+                        <div class="tags">
+                            <span class="tag">Fintech</span>
+                            <span class="tag">Leadership</span>
+                        </div>
+                    </div>
+                </div>
 
-                <a href="#writing" class="btn btn-lab">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    My Writing
-                </a>
-            </div>
+                <div class="timeline-item blr">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2021 - 2022</span>
+                    <div class="timeline-content">
+                        <h3>Senior Product Manager</h3>
+                        <div class="timeline-company">Dailyhunt (Josh) • Bangalore, India</div>
+                        <p class="timeline-desc">Scaled India's short-video app to 10M+ DAU. Deep dive into viral mechanics and creator economy.</p>
+                        <div class="tags">
+                            <span class="tag">Social</span>
+                            <span class="tag">Growth</span>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="scroll-down" onclick="document.getElementById('philosophy').scrollIntoView({behavior: 'smooth'})">
-                <span>Scroll to explore</span>
-                <span>↓</span>
+                <div class="timeline-item sf">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2019 - 2021</span>
+                    <div class="timeline-content">
+                        <h3>Senior Product Manager</h3>
+                        <div class="timeline-company">eBay / StubHub • San Francisco Bay Area, USA</div>
+                        <p class="timeline-desc">Payments infrastructure for 80k sellers and growth optimization for ticketing marketplace.</p>
+                        <div class="tags">
+                            <span class="tag">Marketplace</span>
+                            <span class="tag">Payments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item sf">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2016 - 2019</span>
+                    <div class="timeline-content">
+                        <h3>Product Manager (First Product Hire)</h3>
+                        <div class="timeline-company">Inbenta • San Francisco Bay Area, USA</div>
+                        <p class="timeline-desc">Joined as first PM. Built search and chatbot products using symbolic AI. Scaled product org from 0 to 1.</p>
+                        <div class="tags">
+                            <span class="tag">AI/ML</span>
+                            <span class="tag">B2B SaaS</span>
+                            <span class="tag">0 to 1</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="philosophy" class="philosophy">
+<section id="philosophy" class="philosophy">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">How I Think</h2>
-                <p class="section-subtitle">Principles developed from building across startups, scale-ups, and global companies.</p>
-            </div>
+            <div class="section-header"><span class="kicker">Principles</span><h2 class="section-title">How I Think</h2><p class="section-subtitle">Principles developed from building across startups, scale-ups, and global companies.</p></div>
             
-            <div class="horizontal-scroller">
+            <div class="principles">
                 <div class="philosophy-card">
                     <h3>Start from user reality</h3>
                     <p>I've built consumer apps with 10M+ daily users, payment platforms for merchants in 4 countries, and enterprise B2B tools. The best insights come from watching users struggle, not reading dashboards.</p>
@@ -378,114 +550,7 @@
         </div>
     </section>
 
-
-    <section id="journey" class="journey">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">My Journey</h2>
-                <p class="section-subtitle">Building range through diverse problems across geographies and stages.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2025 - Present</span>
-                    <div class="timeline-content">
-                        <h3>Senior Product Manager</h3>
-                        <div class="timeline-company">Crunchyroll • Hyderabad, India</div>
-                        <p class="timeline-desc">First product hire for Crunchyroll in the Asia-Pacific region, driving international payments, checkout optimization, and subscriber growth across emerging markets.</p>
-                        <div class="tags">
-                            <span class="tag">Streaming</span>
-                            <span class="tag">Payments</span>
-                            <span class="tag">Growth</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2024 - 2025</span>
-                    <div class="timeline-content">
-                        <h3>Product Lead</h3>
-                        <div class="timeline-company">DoorDash (Wolt) • Berlin, Germany</div>
-                        <p class="timeline-desc">Lead category expansion beyond food delivery. Grocery, drone delivery, and new verticals in global markets.</p>
-                        <div class="tags">
-                            <span class="tag">Global Markets</span>
-                            <span class="tag">New Verticals</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2022 - 2024</span>
-                    <div class="timeline-content">
-                        <h3>Director of Product Management</h3>
-                        <div class="timeline-company">Paytm • Bangalore, India</div>
-                        <p class="timeline-desc">Owned credit card products driving billion $ in GMV. Built a team of 4 PMs and navigated complex banking regulations.</p>
-                        <div class="tags">
-                            <span class="tag">Fintech</span>
-                            <span class="tag">Leadership</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2021 - 2022</span>
-                    <div class="timeline-content">
-                        <h3>Senior Product Manager</h3>
-                        <div class="timeline-company">Dailyhunt (Josh) • Bangalore, India</div>
-                        <p class="timeline-desc">Scaled India's short-video app to 10M+ DAU. Deep dive into viral mechanics and creator economy.</p>
-                        <div class="tags">
-                            <span class="tag">Social</span>
-                            <span class="tag">Growth</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2019 - 2021</span>
-                    <div class="timeline-content">
-                        <h3>Senior Product Manager</h3>
-                        <div class="timeline-company">eBay / StubHub • San Francisco Bay Area, USA</div>
-                        <p class="timeline-desc">Payments infrastructure for 80k sellers and growth optimization for ticketing marketplace.</p>
-                        <div class="tags">
-                            <span class="tag">Marketplace</span>
-                            <span class="tag">Payments</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">2016 - 2019</span>
-                    <div class="timeline-content">
-                        <h3>Product Manager (First Product Hire)</h3>
-                        <div class="timeline-company">Inbenta • San Francisco Bay Area, USA</div>
-                        <p class="timeline-desc">Joined as first PM. Built search and chatbot products using symbolic AI. Scaled product org from 0 to 1.</p>
-                        <div class="tags">
-                            <span class="tag">AI/ML</span>
-                            <span class="tag">B2B SaaS</span>
-                            <span class="tag">0 to 1</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="prototypes" class="prototypes">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">The Laboratory</h2>
-                <p class="section-subtitle">Side projects, weekend builds, and experiments.</p>
-            </div>
-
-            <div class="prototype-grid">
-
-                <a href="https://play.google.com/store/apps/details?id=com.shri816.thoughtoftheday" target="_blank" rel="noopener" class="prototype-card">
+<section id="prototypes" class="prototypes"><div class="container"><div class="section-header"><span class="kicker">I still build</span><h2 class="section-title">The Laboratory</h2><p class="section-subtitle">Side projects, weekend builds, and experiments.</p></div><div class="prototype-grid featured"><a href="https://play.google.com/store/apps/details?id=com.shri816.thoughtoftheday" target="_blank" rel="noopener" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Wiser: Daily Wisdom</span>
                         <span class="prototype-icon">📜</span>
@@ -496,22 +561,7 @@
                         <span class="tech-tag">React Native</span>
                         <span class="tech-tag">Google Play</span>
                     </div>
-                </a>
-
-                <a href="https://shri816.github.io/forest-arena-game/" target="_blank" rel="noopener" class="prototype-card">
-                    <div class="prototype-header">
-                        <span class="prototype-title">Forest Arena Fighter</span>
-                        <span class="prototype-icon">⚔️</span>
-                    </div>
-                    <p class="prototype-desc">A fast-paced browser fighter game built to experiment with sprite animations, collision physics, and real-time state management.</p>
-                    <div class="prototype-meta">
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Canvas API</span>
-                        <span class="tech-tag">Gaming</span>
-                    </div>
-                </a>
-
-                <a href="https://lennys-wisdom-wall.vercel.app/" target="_blank" rel="noopener" class="prototype-card">
+                </a><a href="https://lennys-wisdom-wall.vercel.app/" target="_blank" rel="noopener" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Wisdom Wall</span>
                         <span class="prototype-icon">🧱</span>
@@ -522,9 +572,7 @@
                         <span class="tech-tag">Vercel</span>
                         <span class="tech-tag">Product Ops</span>
                     </div>
-                </a>
-
-                <a href="https://shri816.github.io/fundscan/" target="_blank" rel="noopener" class="prototype-card">
+                </a><a href="https://shri816.github.io/fundscan/" target="_blank" rel="noopener" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">FundScan</span>
                         <span class="prototype-icon">📊</span>
@@ -535,9 +583,18 @@
                         <span class="tech-tag">Tailwind CSS</span>
                         <span class="tech-tag">Data Viz</span>
                     </div>
-                </a>
-
-                <a href="https://chromewebstore.google.com/detail/year-in-progress/kooonhjgponapijpokpfmjbjijdhlaae" target="_blank" rel="noopener" class="prototype-card">
+                </a></div><details class="more"><summary>See every experiment (7 more)</summary><div class="prototype-grid"><a href="https://shri816.github.io/forest-arena-game/" target="_blank" rel="noopener" class="prototype-card">
+                    <div class="prototype-header">
+                        <span class="prototype-title">Forest Arena Fighter</span>
+                        <span class="prototype-icon">⚔️</span>
+                    </div>
+                    <p class="prototype-desc">A fast-paced browser fighter game built to experiment with sprite animations, collision physics, and real-time state management.</p>
+                    <div class="prototype-meta">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Canvas API</span>
+                        <span class="tech-tag">Gaming</span>
+                    </div>
+                </a><a href="https://chromewebstore.google.com/detail/year-in-progress/kooonhjgponapijpokpfmjbjijdhlaae" target="_blank" rel="noopener" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Year in Progress</span>
                         <span class="prototype-icon">⏳</span>
@@ -547,9 +604,7 @@
                         <span class="tech-tag">Chrome Ext</span>
                         <span class="tech-tag">Visualization</span>
                     </div>
-                </a>
-
-                <a href="https://chromewebstore.google.com/detail/screen-time-tracker/jgplahepdhlogaohgdobhaddhppklfkg" target="_blank" class="prototype-card">
+                </a><a href="https://chromewebstore.google.com/detail/screen-time-tracker/jgplahepdhlogaohgdobhaddhppklfkg" target="_blank" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Screen Time Tracker</span>
                         <span class="prototype-icon">⏱️</span>
@@ -559,9 +614,7 @@
                         <span class="tech-tag">Chrome Ext</span>
                         <span class="tech-tag">Productivity</span>
                     </div>
-                </a>
-
-                <a href="https://chromewebstore.google.com/detail/task-taker/ndalnngmmkbgfenmgcgljllbjddeldjn" target="_blank" class="prototype-card">
+                </a><a href="https://chromewebstore.google.com/detail/task-taker/ndalnngmmkbgfenmgcgljllbjddeldjn" target="_blank" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Task Taker</span>
                         <span class="prototype-icon">✅</span>
@@ -571,9 +624,7 @@
                         <span class="tech-tag">Chrome Ext</span>
                         <span class="tech-tag">Utility</span>
                     </div>
-                </a>
-
-                <a href="https://shri816.github.io/crunchyqr/" target="_blank" class="prototype-card">
+                </a><a href="https://shri816.github.io/crunchyqr/" target="_blank" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">CrunchyQR</span>
                         <span class="prototype-icon">🔳</span>
@@ -583,9 +634,7 @@
                         <span class="tech-tag">Web App</span>
                         <span class="tech-tag">Design</span>
                     </div>
-                </a>
-
-                <a href="https://deft-basbousa-5c83c7.netlify.app/" target="_blank" class="prototype-card">
+                </a><a href="https://deft-basbousa-5c83c7.netlify.app/" target="_blank" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">Stream Scout</span>
                         <span class="prototype-icon">🎬</span>
@@ -595,9 +644,7 @@
                         <span class="tech-tag">React</span>
                         <span class="tech-tag">API</span>
                     </div>
-                </a>
-
-                <a href="https://lighthearted-pasca-a0c5a3.netlify.app/" target="_blank" class="prototype-card">
+                </a><a href="https://lighthearted-pasca-a0c5a3.netlify.app/" target="_blank" class="prototype-card">
                     <div class="prototype-header">
                         <span class="prototype-title">TweetRadar</span>
                         <span class="prototype-icon">🐦</span>
@@ -607,122 +654,83 @@
                         <span class="tech-tag">Social</span>
                         <span class="tech-tag">Discovery</span>
                     </div>
-                </a>
+                </a></div></details></div></section>
 
-            </div>
-        </div>
-    </section>
-
-    <section id="writing" class="writing">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Selected Writing</h2>
-                <p class="section-subtitle">Deep dives on product strategy, execution, and team building.</p>
-            </div>
-
-            <div class="writing-grid">
-
-                <a href="https://shrikant414.substack.com/p/6-lessons-working-at-paytm-taught" target="_blank" class="article-card">
+<section id="writing" class="writing"><div class="container"><div class="section-header"><span class="kicker">In my words</span><h2 class="section-title">Selected Writing</h2><p class="section-subtitle">Deep dives on product strategy, execution, and team building.</p></div><div class="writing-grid"><a href="https://shrikant414.substack.com/p/6-lessons-working-at-paytm-taught" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">💳</span>
                         <span class="article-platform">Substack</span>
                     </div>
                     <div class="article-title">6 Lessons Working at Paytm Taught Me</div>
                     <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://substack.com/@shrikantkadu/p-180574864" target="_blank" class="article-card">
-                    <div class="article-meta">
-                        <span class="article-icon">🔮</span>
-                        <span class="article-platform">Substack</span>
-                    </div>
-                    <div class="article-title">The Future of Work and Human Value in an AI World</div>
-                    <span class="article-link-text">Read Article →</span>
-                </a>
-                
-                <a href="https://www.linkedin.com/posts/shrikant-g-kadu_userbehavior-contentdiscovery-streaming-activity-7362069191635451904-Y4wP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB9yxR0BGf2OraMD1nPKk6hnNVP3Vz_ssxk" target="_blank" class="article-card">
-                    <div class="article-meta">
-                        <span class="article-icon">🔗</span>
-                        <span class="article-platform">LinkedIn</span>
-                    </div>
-                    <div class="article-title">Content Discovery & Streaming Activity</div>
-                    <span class="article-link-text">Read Post →</span>
-                </a>
-
-                <a href="https://shrikant414.substack.com/p/how-we-scaled-josh-to-10-million" target="_blank" class="article-card">
+                </a><a href="https://shrikant414.substack.com/p/how-we-scaled-josh-to-10-million" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">📄</span>
                         <span class="article-platform">Substack</span>
                     </div>
                     <div class="article-title">How We Scaled Josh to 10 Million DAU: Localization Lessons</div>
                     <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://shrikant414.substack.com/p/from-zero-to-one-building-innovative" target="_blank" class="article-card">
-                    <div class="article-meta">
-                        <span class="article-icon">🚀</span>
-                        <span class="article-platform">Substack</span>
-                    </div>
-                    <div class="article-title">From Zero to One: Building Innovative Products That Scale</div>
-                    <span class="article-link-text">Read Article →</span>
-                </a>
-
-
-                <a href="https://shrikantkadu.medium.com/writing-product-vision-roadmap-documents-318f5a08f3ae" target="_blank" class="article-card">
-                    <div class="article-meta">
-                        <span class="article-icon">✍️</span>
-                        <span class="article-platform">Medium</span>
-                    </div>
-                    <div class="article-title">Writing product vision & roadmap documents</div>
-                    <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://shrikantkadu.medium.com/vision-and-roadmap-of-an-ai-product-e4693c73d5a3" target="_blank" class="article-card">
+                </a><a href="https://shrikantkadu.medium.com/vision-and-roadmap-of-an-ai-product-e4693c73d5a3" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">🤖</span>
                         <span class="article-platform">Medium</span>
                     </div>
                     <div class="article-title">Vision and Roadmap of an AI product</div>
                     <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://shrikantkadu.medium.com/building-a-stellar-team-of-product-managers-cd45b9c24a9c" target="_blank" class="article-card">
+                </a><a href="https://substack.com/@shrikantkadu/p-180574864" target="_blank" class="article-card">
+                    <div class="article-meta">
+                        <span class="article-icon">🔮</span>
+                        <span class="article-platform">Substack</span>
+                    </div>
+                    <div class="article-title">The Future of Work and Human Value in an AI World</div>
+                    <span class="article-link-text">Read Article →</span>
+                </a></div><details class="more"><summary>See all writing (6 more)</summary><div class="writing-grid"><a href="https://www.linkedin.com/posts/shrikant-g-kadu_userbehavior-contentdiscovery-streaming-activity-7362069191635451904-Y4wP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB9yxR0BGf2OraMD1nPKk6hnNVP3Vz_ssxk" target="_blank" class="article-card">
+                    <div class="article-meta">
+                        <span class="article-icon">🔗</span>
+                        <span class="article-platform">LinkedIn</span>
+                    </div>
+                    <div class="article-title">Content Discovery & Streaming Activity</div>
+                    <span class="article-link-text">Read Post →</span>
+                </a><a href="https://shrikant414.substack.com/p/from-zero-to-one-building-innovative" target="_blank" class="article-card">
+                    <div class="article-meta">
+                        <span class="article-icon">🚀</span>
+                        <span class="article-platform">Substack</span>
+                    </div>
+                    <div class="article-title">From Zero to One: Building Innovative Products That Scale</div>
+                    <span class="article-link-text">Read Article →</span>
+                </a><a href="https://shrikantkadu.medium.com/writing-product-vision-roadmap-documents-318f5a08f3ae" target="_blank" class="article-card">
+                    <div class="article-meta">
+                        <span class="article-icon">✍️</span>
+                        <span class="article-platform">Medium</span>
+                    </div>
+                    <div class="article-title">Writing product vision & roadmap documents</div>
+                    <span class="article-link-text">Read Article →</span>
+                </a><a href="https://shrikantkadu.medium.com/building-a-stellar-team-of-product-managers-cd45b9c24a9c" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">👥</span>
                         <span class="article-platform">Medium</span>
                     </div>
                     <div class="article-title">Building a stellar team of product managers</div>
                     <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://shrikantkadu.medium.com/values-of-product-management-24be66b62e00" target="_blank" class="article-card">
+                </a><a href="https://shrikantkadu.medium.com/values-of-product-management-24be66b62e00" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">💡</span>
                         <span class="article-platform">Medium</span>
                     </div>
                     <div class="article-title">Values of Product Management</div>
                     <span class="article-link-text">Read Article →</span>
-                </a>
-
-                <a href="https://www.linkedin.com/posts/shrikant-g-kadu_lenny-rachitsky-just-released-transcripts-activity-7417180487586144256-Pw-h?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB9yxR0BGf2OraMD1nPKk6hnNVP3Vz_ssxk" target="_blank" class="article-card">
+                </a><a href="https://www.linkedin.com/posts/shrikant-g-kadu_lenny-rachitsky-just-released-transcripts-activity-7417180487586144256-Pw-h?utm_source=share&utm_medium=member_desktop&rcm=ACoAAB9yxR0BGf2OraMD1nPKk6hnNVP3Vz_ssxk" target="_blank" class="article-card">
                     <div class="article-meta">
                         <span class="article-icon">🏗️</span>
                         <span class="article-platform">LinkedIn</span>
                     </div>
                     <div class="article-title">Building the Wisdom Wall: Synthesizing Lenny's Podcast Transcripts</div>
                     <span class="article-link-text">Read Post →</span>
-                </a>
+                </a></div></details></div></section>
 
-            </div>
-        </div>
-    </section>
-
-    <section id="podcast" class="podcast">
+<section id="podcast" class="podcast">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Beyond the Title</h2>
-                <p class="section-subtitle">Conversations uncovering the routines, skill sets, and actions that drive impact underneath job titles.</p>
-            </div>
+            <div class="section-header"><span class="kicker">Podcast</span><h2 class="section-title">Beyond the Title</h2><p class="section-subtitle">Conversations uncovering the routines, skill sets, and actions that drive impact underneath job titles.</p></div>
 
             <div class="video-grid">
                 <a href="https://www.youtube.com/watch?v=4heVbkLkC4s" target="_blank" class="video-card">
@@ -789,17 +797,17 @@
         </div>
     </section>
 
-    <section id="payment" class="payment">
+<section id="payment" class="payment">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Need help?</h2>
+                <span class="kicker">Sessions</span><h2 class="section-title">Need help?</h2>
                 <p class="section-subtitle">A few people helped me out early in my career, and it made a real difference. This is me trying to do the same.</p>
                 <p class="section-subtitle">Everything below comes with a small fee. Free advice is easy to blow off, but the moment money's involved, people actually show up and do the work. Nominal fee, real accountability, that's the whole idea.</p>
             </div>
 
-            <div class="prototype-grid">
+            <div class="service-grid">
 
-                <a href="https://rzp.io/rzp/fZxejkd" target="_blank" rel="noopener" class="prototype-card">
+                <a href="https://rzp.io/rzp/fZxejkd" target="_blank" rel="noopener" class="prototype-card service">
                     <div class="prototype-header">
                         <span class="prototype-title">Career Jam</span>
                         <span class="prototype-icon">💬</span>
@@ -812,7 +820,7 @@
                     <span class="article-link-text">Pay & Book →</span>
                 </a>
 
-                <a href="https://rzp.io/rzp/OlVTrJv" target="_blank" rel="noopener" class="prototype-card">
+                <a href="https://rzp.io/rzp/OlVTrJv" target="_blank" rel="noopener" class="prototype-card service">
                     <div class="prototype-header">
                         <span class="prototype-title">Resume Review</span>
                         <span class="prototype-icon">📄</span>
@@ -825,7 +833,7 @@
                     <span class="article-link-text">Pay & Book →</span>
                 </a>
 
-                <a href="https://rzp.io/rzp/EYoT6pK" target="_blank" rel="noopener" class="prototype-card">
+                <a href="https://rzp.io/rzp/EYoT6pK" target="_blank" rel="noopener" class="prototype-card service">
                     <div class="prototype-header">
                         <span class="prototype-title">PM Interview Prep</span>
                         <span class="prototype-icon">🎯</span>
@@ -842,7 +850,7 @@
         </div>
     </section>
 
-    <section id="contact" class="contact">
+<section id="contact" class="contact">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Let's Connect</h2>
@@ -1061,38 +1069,6 @@
             if (e.key === 'Escape') closeImage();
         });
 
-    </script>
-
-    <script>
-        const domains = ['Consumer', 'Fintech', 'Marketplace', 'AI', 'Streaming'];
-        let domainIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-        const el = document.getElementById('typed-domain');
-
-        function type() {
-            const word = domains[domainIndex];
-            if (deleting) {
-                el.textContent = word.substring(0, charIndex--);
-            } else {
-                el.textContent = word.substring(0, charIndex++);
-            }
-
-            let delay = deleting ? 60 : 100;
-
-            if (!deleting && charIndex === word.length + 1) {
-                delay = 1800;
-                deleting = true;
-            } else if (deleting && charIndex === 0) {
-                deleting = false;
-                domainIndex = (domainIndex + 1) % domains.length;
-                delay = 300;
-            }
-
-            setTimeout(type, delay);
-        }
-
-        type();
     </script>
 </body>
 </html>
